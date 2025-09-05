@@ -3,6 +3,7 @@ import React, { useEffect, useState, useRef } from 'react'
 import { getProducts, getProductsPage } from './lib/api'
 import ProductCard from './components/ProductCard'
 import Button from './components/ui/button'
+import { Product } from './lib/types'
 export default function Page() {
   const [products, setProducts] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
@@ -71,7 +72,7 @@ export default function Page() {
       <h1 className="text-2xl font-bold">Shop</h1>
       <p className="text-sm text-gray-600">Page {page + 1} of {totalPages} — Showing {products.length} results</p>
 
-      <div ref={gridRef} className="mt-6 w-full grid gap-6 justify-items-center grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      <div ref={gridRef} className="mt-3 mb-3 w-full grid grid-flow-col gap-6 auto-rows-max sm:auto-rows-min">
         {loading ? (
           <div className="w-full text-center py-10 text-gray-500">Loading products...</div>
         ) : (

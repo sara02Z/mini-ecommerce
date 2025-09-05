@@ -57,10 +57,10 @@ export default function AdminProductsPage() {
   }
 
   return (
-    <div className="card max-w-xl mx-auto">
+    <div className="card w-1/2 max-w-xl mx-auto">
       <h2 className="text-xl font-semibold">Add product</h2>
-      <form onSubmit={onSubmit} className="mt-4 space-y-3">
-        <label className="block">
+      <form onSubmit={onSubmit} className="mt-4 flex flex-col items-center space-y-4 w-full max-w-md">
+        <label className="block w-full">
           <div className="text-sm font-medium">Name</div>
           <Input
             value={name}
@@ -70,7 +70,7 @@ export default function AdminProductsPage() {
           />
         </label>
 
-        <label className="block">
+        <label className="block w-full">
           <div className="text-sm font-medium">Price (USD)</div>
           <Input
             type="number"
@@ -83,7 +83,7 @@ export default function AdminProductsPage() {
           />
         </label>
 
-        <label className="block">
+        <label className="block w-full">
           <div className="text-sm font-medium">Stock quantity</div>
           <Input
             type="number"
@@ -96,7 +96,7 @@ export default function AdminProductsPage() {
           />
         </label>
 
-        <label className="block">
+        <label className="block w-full">
           <div className="text-sm font-medium">Image URL (optional)</div>
           <Input
             type="url"
@@ -107,15 +107,15 @@ export default function AdminProductsPage() {
         </label>
 
         {imageUrl && (
-          <div className="mt-2">
+          <div className="mt-2 w-full max-w-sm mx-auto text-center">
             <div className="text-xs text-muted-foreground">Preview</div>
             <img src={imageUrl} alt="preview" className="mt-1 h-32 w-full object-cover rounded" />
           </div>
         )}
 
-        <div>
-          <Button type="submit" disabled={isSubmitting}>{isSubmitting ? 'Saving...' : 'Save product'}</Button>
-        </div>
+      <div className="flex justify-center w-full">
+       <Button type="submit">{isSubmitting ? 'Saving...' : 'Save Product'}</Button>
+      </div>
 
         {error && <div className="text-red-600">{error}</div>}
       </form>
